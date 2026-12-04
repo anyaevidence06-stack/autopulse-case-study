@@ -52,14 +52,13 @@ AutoPulse turns incoming feedback into sorted queues, with AI scores, a routing 
 
 AutoPulse was developed collaboratively. The workflow, Airtable base and dashboard described in sections 4 to 7 are the **group's** implementation.
 
-**My contributions**
+**My individual prototype**
 
-| Area | Contribution |
-|---|---|
-| **Individual prototype** | Designed and built an AI-assisted feedback management dashboard prototype, translating business requirements into system specifications, automation workflows and an interactive user interface. Iteratively refined the implementation through feedback and improvements to align the solution with its intended functionality. See [section 8](#8-my-individual-prototype) |
-| **Workflow design (individual prototype)** | Designed and built the n8n workflow for my prototype: AI scoring, routing, reply drafting and a webhook API that the dashboard calls with a shared secret, with Google Sheets as the data store |
-| **System specification and safety rules (individual prototype)** | Wrote the product and API specification for my prototype, including its data model, seven API actions, human-approval rules and the requirement to keep credentials on the server |
-| **Group implementation** | Participated in the group's development of the Airtable, n8n and Gmail implementation selected as the final version |
+For my individual AutoPulse prototype, I owned the product direction, system design, product and API specifications, data contracts, routing logic, human-approval safeguards, n8n workflow design and development, integration decisions, and dashboard interface direction and refinement. The React/TypeScript dashboard was developed through AI-assisted implementation under my direction. Details are in [section 8](#8-my-individual-prototype).
+
+**Group implementation**
+
+I participated in the group's development of the Airtable, n8n and Gmail implementation that was selected as the final version. The functionality described in sections 4 to 7 is credited to the group.
 
 ## 4. The automation workflow
 
@@ -153,7 +152,7 @@ Before the group selected its final version, I built a separate AutoPulse protot
 |---|---|
 | **n8n workflow** | AI scoring for sentiment, severity and confidence, with an explanation; routing to five queues (Ready to Post, Private Queue, Manager Alert, Repeat Customer Escalation, Needs Human Review); reply drafting; manager alerts |
 | **Data store** | Google Sheets |
-| **Web dashboard** | Overview, Feedback and Alerts views, built with React and TypeScript through AI-assisted development that I directed from my specification |
+| **Web dashboard** | Overview, Feedback and Alerts views in React and TypeScript, developed through AI-assisted implementation under my direction |
 | **Server-side proxy** | The dashboard calls a server function, which adds a shared secret and forwards requests to the workflow. The secret never reaches the browser |
 | **Human approval** | Nothing is posted or sent from the dashboard without a person's action. Drafts are labelled "DRAFT — NOT SENT", irreversible actions need confirmation, and every action is recorded against a named person |
 | **Failure handling** | Missing AI scores are shown as "—" or "Not analysed", never as 0, so a failed analysis can't look like a low-severity complaint |
