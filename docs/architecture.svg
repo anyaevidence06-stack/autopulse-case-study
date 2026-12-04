@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AutoPulse architecture (group implementation)</title>
+  <desc>An Airtable base stores visits, feedback and customers and triggers an n8n workflow with two flows. Flow 1 updates the visit, finds or creates the customer record and sends a Gmail message. Flow 2 scores feedback with AI, runs a Score and Route code step and an If check; the false branch marks the record Need human review; the true branch routes to Ready to post (status update only), Private Queue (customer count, AI draft saved) or Escalate (customer count, AI draft saved, then a Gmail message). Staff use an Airtable interface dashboard.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t{font-size:13.5px;fill:#0f172a;font-weight:600}
+      .s{font-size:11.5px;fill:#334155}
+      .h{font-size:12px;font-weight:700;letter-spacing:.4px}
+      .l{stroke:#475569;stroke-width:1.5;fill:none}
+      .tag{font-size:11px;fill:#0f172a}
+      .box{fill:#ffffff;stroke:#6366f1}
+      .mail{fill:#fff1f2;stroke:#e11d48}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="30" y="36" font-size="20" font-weight="700" fill="#0f172a">AutoPulse: group implementation</text>
+  <text x="30" y="58" class="s">Airtable stores and triggers · n8n scores, routes and drafts · Gmail sends · staff work in an Airtable interface</text>
+
+  <rect x="20" y="80" width="150" height="430" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="95" y="104" text-anchor="middle" class="h" fill="#15803d">AIRTABLE BASE</text>
+  <text x="95" y="134" text-anchor="middle" class="s">visit records</text>
+  <text x="95" y="152" text-anchor="middle" class="s">feedback records</text>
+  <text x="95" y="170" text-anchor="middle" class="s">customer records</text>
+  <text x="95" y="208" text-anchor="middle" class="t">Triggers</text>
+  <text x="95" y="226" text-anchor="middle" class="s">start both flows</text>
+
+  <rect x="190" y="80" width="790" height="140" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="208" y="102" class="h" fill="#4338ca">n8n FLOW 1 · FEEDBACK INTAKE AND CUSTOMER RECORDS</text>
+  <path d="M170 160 H206" class="l" marker-end="url(#arr)"/>
+  <rect x="208" y="130" width="130" height="60" rx="9" class="box"/>
+  <text x="273" y="156" text-anchor="middle" class="t">Update visit</text>
+  <text x="273" y="174" text-anchor="middle" class="s">prepare fields</text>
+  <path d="M338 160 H372" class="l" marker-end="url(#arr)"/>
+  <rect x="374" y="130" width="130" height="60" rx="9" class="box"/>
+  <text x="439" y="156" text-anchor="middle" class="t">Find customer</text>
+  <text x="439" y="174" text-anchor="middle" class="s">exists?</text>
+  <path d="M504 160 H538" class="l" marker-end="url(#arr)"/>
+  <rect x="540" y="130" width="180" height="60" rx="9" class="box"/>
+  <text x="630" y="156" text-anchor="middle" class="t">Update or create</text>
+  <text x="630" y="174" text-anchor="middle" class="s">customer record</text>
+  <path d="M720 160 H754" class="l" marker-end="url(#arr)"/>
+  <rect x="756" y="130" width="140" height="60" rx="9" class="mail"/>
+  <text x="826" y="156" text-anchor="middle" class="t">Gmail</text>
+  <text x="826" y="174" text-anchor="middle" class="s">send message</text>
+
+  <rect x="190" y="236" width="790" height="274" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="208" y="258" class="h" fill="#4338ca">n8n FLOW 2 · AI SCORING, ANALYSIS AND ROUTING</text>
+  <path d="M170 330 H206" class="l" marker-end="url(#arr)"/>
+  <rect x="208" y="296" width="120" height="68" rx="9" class="box"/>
+  <text x="268" y="322" text-anchor="middle" class="t">AI scoring</text>
+  <text x="268" y="340" text-anchor="middle" class="s">sentiment</text>
+  <text x="268" y="354" text-anchor="middle" class="s">severity</text>
+  <path d="M328 330 H352" class="l" marker-end="url(#arr)"/>
+  <rect x="354" y="296" width="120" height="68" rx="9" class="box"/>
+  <text x="414" y="322" text-anchor="middle" class="t">Score and</text>
+  <text x="414" y="338" text-anchor="middle" class="t">Route</text>
+  <text x="414" y="354" text-anchor="middle" class="s">code step</text>
+  <path d="M474 330 H498" class="l" marker-end="url(#arr)"/>
+  <rect x="500" y="306" width="70" height="48" rx="9" class="box"/>
+  <text x="535" y="335" text-anchor="middle" class="t">If</text>
+
+  <path d="M535 354 V448 H556" class="l" marker-end="url(#arr)"/>
+  <text x="505" y="400" class="tag">false</text>
+  <rect x="558" y="428" width="160" height="40" rx="8" fill="#fef3c7" stroke="#ca8a04"/>
+  <text x="638" y="453" text-anchor="middle" class="s" fill="#78350f">Need human review</text>
+
+  <path d="M570 330 H594" class="l" marker-end="url(#arr)"/>
+  <text x="572" y="322" class="tag">true</text>
+  <rect x="596" y="300" width="90" height="60" rx="9" class="box"/>
+  <text x="641" y="326" text-anchor="middle" class="t">Route</text>
+  <text x="641" y="344" text-anchor="middle" class="s">rules</text>
+
+  <path d="M686 312 C700 290, 705 284, 716 284" class="l" marker-end="url(#arr)"/>
+  <rect x="718" y="270" width="252" height="28" rx="7" fill="#dcfce7"/>
+  <text x="728" y="289" class="s" fill="#14532d">Ready to post · status update only</text>
+
+  <path d="M686 330 H716" class="l" marker-end="url(#arr)"/>
+  <rect x="718" y="310" width="252" height="44" rx="7" fill="#ffedd5"/>
+  <text x="728" y="328" class="s" fill="#7c2d12">Private Queue · customer count,</text>
+  <text x="728" y="344" class="s" fill="#7c2d12">AI draft saved to record</text>
+
+  <path d="M686 348 C700 372, 705 384, 716 384" class="l" marker-end="url(#arr)"/>
+  <rect x="718" y="366" width="252" height="44" rx="7" fill="#fee2e2"/>
+  <text x="728" y="384" class="s" fill="#7f1d1d">Escalate · customer count,</text>
+  <text x="728" y="400" class="s" fill="#7f1d1d">AI draft saved, then →</text>
+  <path d="M844 410 V424" class="l" marker-end="url(#arr)"/>
+  <rect x="770" y="426" width="150" height="44" rx="8" class="mail"/>
+  <text x="845" y="446" text-anchor="middle" class="t">Gmail</text>
+  <text x="845" y="462" text-anchor="middle" class="s">send message</text>
+
+  <text x="208" y="494" class="s">All record updates and saved drafts are written back to the Airtable base.</text>
+
+  <rect x="20" y="530" width="960" height="64" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="38" y="554" class="h" fill="#0f766e">AIRTABLE INTERFACE · STAFF DASHBOARD</text>
+  <text x="38" y="578" class="s">feedback count · location chart and filter · lists by route · routing pivot table by location · record view with scores and drafted reply</text>
+
+  <rect x="30" y="610" width="14" height="12" fill="#fff1f2" stroke="#e11d48"/><text x="50" y="620" class="tag">Sends email automatically</text>
+  <rect x="230" y="610" width="14" height="12" fill="#fef3c7" stroke="#ca8a04"/><text x="250" y="620" class="tag">Routed to a person</text>
+  <text x="400" y="620" class="tag" fill="#475569">Based on the 1 October 2026 demonstration. AI model, thresholds and email recipients not shown.</text>
+</svg>
